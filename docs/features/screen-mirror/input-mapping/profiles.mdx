@@ -77,12 +77,12 @@ Export and import can be used to back up profiles or move them between browsers 
 - **Export profile** downloads the profile as a JSON file named after the profile.
 - **Import** reads a JSON file and creates a profile from it. The profile name is taken from the filename, with a numeric suffix if necessary, and the imported profile opens in the profile editor. Like a new profile, it is only temporarily active while the editor is open, and closing the editor restores the previous selection.
 
-Imported files are validated before they are saved. Tango rejects invalid JSON, unsupported versions, unknown mapping types, scripts containing errors, duplicate mapping IDs, and files larger than 1 MiB. The exported format contains only profile configuration; account and synchronization metadata are not included.
+Imported files are validated before they are saved. Tango rejects invalid JSON, unsupported versions, unknown mapping types, scripts containing errors, duplicate mapping IDs, and files larger than 1 MiB. The exported format contains only profile configuration, including the optional Tango `matched_apps` extension field; account and synchronization metadata are not included.
 
 Matched apps are saved and synchronized with the profile.
 
-:::warning
-Exported files contain only profile configuration. Matched apps, account information, and synchronization state are omitted, so add matched apps again after importing a profile in another browser. Do not rely on an export as a complete backup of automatic app switching rules.
+:::note
+Exported files include the `matched_apps` extension field so matched apps are preserved when you import the profile in another browser or upload the file to Tango Mapper. Standard scrcpy-mask tools may ignore this Tango-specific field.
 :::
 
 :::tip
@@ -93,4 +93,4 @@ To move a profile to another browser, export it here and use **Import** in the o
 
 Input mapping profiles are based on [scrcpy-mask](https://github.com/AkiChase/scrcpy-mask), an open-source project by AkiChase. We thank its authors and contributors.
 
-Tango's profile format is derived from scrcpy-mask, and exported files are compatible with scrcpy-mask's import and export feature. Tango-specific extensions such as matched apps are not included in exported files.
+Tango's profile format is derived from scrcpy-mask, and exported files remain compatible with scrcpy-mask's import and export feature. Tango-specific data such as matched apps is stored in the optional `matched_apps` extension field.
