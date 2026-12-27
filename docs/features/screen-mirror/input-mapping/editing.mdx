@@ -113,7 +113,7 @@ A Fire mapping with **Preserve FPS control** enabled must use a different pointe
 
 ### Position
 
-**Position** is the touch point in reference-screen coordinates. Enter integer X and Y values or drag the marker on the mirror. For mappings with multiple points, such as Swipe and MultipleTap, each point has its own position. MouseCastSpell also has a **Center** point for the cast direction, and Fps start positions must be more than 25 px from the top and left edges.
+**Position** is the touch point in reference-screen coordinates. Enter integer X and Y values or drag the marker on the mirror. For mappings with multiple points, such as Swipe, MultipleTap and TwoTap, each point has its own position; for TwoTap, the common position field is the press position and the release position is configured separately. MouseCastSpell also has a **Center** point for the cast direction, and Fps start positions must be more than 25 px from the top and left edges.
 
 ### Random offset
 
@@ -133,8 +133,8 @@ In edit mode, drag a marker to move the mapping. Positions are stored as whole p
 
 - A simple click on a marker opens its item editor. The editor opens when you press a marker; if you move the pointer by more than a few pixels, the marker is dragged instead of treated as a click.
 - A crosshair follows the point while you drag a position or resize a guide.
-- Swipe and MultipleTap normally show only their first point. When you hover over the mapping, drag it, or open its editor, all points become visible. Swipe also draws its path between points.
-- Dragging the first point of a Swipe or MultipleTap moves the entire gesture and preserves the relative positions of all points. Dragging any other point moves only that point.
+- Swipe, MultipleTap and TwoTap normally show only their first point. When you hover over the mapping, drag it, or open its editor, all points become visible. Swipe also draws its path between points, and TwoTap's second marker displays `2`.
+- Dragging the first point of a Swipe, MultipleTap or TwoTap moves the entire gesture and preserves the relative positions of all points. Dragging any other point moves only that point.
 - Markers with an unbound mapping have a red border. The mapping being edited has a blue highlight, and the mapping under the pointer is highlighted as well.
 
 ### Guides and resize handles
@@ -154,9 +154,9 @@ Hover over a handle to see which value it changes. Guides and handles are shown 
 A focused marker is the current overlay selection.
 
 - Click a marker to select it. The marker remains selected while its item editor is open.
-- Press the arrow keys to move the selected point by 1 reference pixel. Moving the first point of a Swipe or MultipleTap moves the entire gesture.
+- Press the arrow keys to move the selected point by 1 reference pixel. Moving the first point of a Swipe, MultipleTap or TwoTap moves the entire gesture.
 - Press **Delete** or **Backspace** to open the delete confirmation for the selected marker.
-- Confirming removes the selected waypoint when it is not the first point of a Swipe or MultipleTap. On the first point, or on a mapping with a single point, it removes the whole mapping.
+- Confirming removes the selected waypoint when it is not the first point of a Swipe or MultipleTap. On the first point, on TwoTap's release point, or on a mapping with a single point, it removes the whole mapping.
 - After a waypoint is removed, the previous waypoint becomes selected.
 
 The selected waypoint has a brighter outline and is slightly larger; the other waypoints of the same mapping are dimmed. You can also remove a non-first waypoint with its delete button in the item editor. The first waypoint has no delete button because it defines the gesture's starting point.

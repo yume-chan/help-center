@@ -6,7 +6,7 @@ import mouseCastSpell from "./mouse-cast-spell.png";
 
 # Input Mapping Types
 
-The **Add mapping** menu offers 13 mapping types. Most types share the common options described in [Edit input mapping profiles](./editing.mdx): button bindings, pointer ID, position, random offset, and before/after scripts. This page describes the purpose of each type, its type-specific settings, and typical configurations.
+The **Add mapping** menu offers 14 mapping types. Most types share the common options described in [Edit input mapping profiles](./editing.mdx): button bindings, pointer ID, position, random offset, and before/after scripts. This page describes the purpose of each type, its type-specific settings, and typical configurations.
 
 ![Mapping markers for different mapping types](overlay-markers.png)
 
@@ -55,6 +55,18 @@ Taps several points in a fixed sequence. Each entry has its own **Position**, **
 - **Double tap**: add the same position twice with a short wait between the taps.
 
 Because the taps are performed in order on one virtual finger, this type is intended for sequences rather than simultaneous multi-touch gestures.
+
+### TwoTap
+
+Taps one position when the binding is pressed and a different position when it is released. Tango stores TwoTap as a Script mapping for scrcpy-mask compatibility, but configures and runs it as its own mapping type without executing the generated script text.
+
+- **Press position**: the position tapped when the binding is pressed.
+- **Release position**: the position tapped when the binding is released.
+- **Pointer ID**: the virtual finger ID used by both taps. It follows the same pointer ID rules described in [Edit input mapping profiles](./editing.mdx).
+- **Press duration**: how long the press tap is held before release, in milliseconds.
+- **Release duration**: how long the release tap is held before release, in milliseconds.
+
+Changing these settings also regenerates both compatibility scripts in full, so the script fields should be edited only through the mapping settings. On the mirror, the second marker appears while the mapping is hovered, dragged, or edited and displays `2`; dragging the first marker moves both markers, while dragging the second moves only the release position.
 
 ### Swipe
 
